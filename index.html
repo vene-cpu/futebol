@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liga Futuro — Apostas Amigáveis</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #fff;
+}
+header {
+  background: linear-gradient(90deg, #000, #333);
+  padding: 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  background-color: #111;
+  padding: 12px;
+}
+nav a {
+  color: #f0f0f0;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #00ff99;
+}
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+#inicio {
+  background: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2') center/cover no-repeat;
+  height: 500px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 2px 2px 4px #000;
+}
+#inicio h1 { font-size: 50px; margin: 0; }
+#inicio p { font-size: 20px; }
+
+#equipes {
+  background-color: #111;
+}
+.table-container {
+  overflow-x: auto;
+  margin-top: 30px;
+}
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  width: 90%;
+  color: #fff;
+}
+th, td {
+  border: 1px solid #444;
+  padding: 10px;
+}
+th {
+  background-color: #00ff99;
+  color: #000;
+}
+tr:nth-child(even) {
+  background-color: #222;
+}
+#apostas {
+  background: linear-gradient(180deg, #000, #111);
+}
+form {
+  margin-top: 30px;
+}
+input, select, textarea {
+  padding: 10px;
+  margin: 5px;
+  width: 80%;
+  max-width: 400px;
+  border: none;
+  border-radius: 5px;
+}
+button {
+  background-color: #00ff99;
+  color: #000;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #00cc88;
+}
+.comment {
+  margin-top: 20px;
+  background-color: #111;
+  padding: 15px;
+  border-radius: 8px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#estatisticas img {
+  width: 300px;
+  margin: 10px;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+#estatisticas img:hover {
+  transform: scale(1.05);
+}
+footer {
+  background-color: #111;
+  color: #777;
+  padding: 20px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header>Liga Futuro ⚽</header>
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#equipes">Equipes</a>
+  <a href="#apostas">Apostas Amigáveis</a>
+  <a href="#estatisticas">Estatísticas</a>
+  <a href="#contacto">Contato</a>
+</nav>
+
+<section id="inicio">
+  <h1>Bem-vindo à Liga Futuro</h1>
+  <p>Onde a paixão pelo futebol encontra a diversão saudável. Sem dinheiro, só emoção!</p>
+</section>
+
+<section id="equipes">
+  <h2>Classificação Atual</h2>
+  <div class="table-container">
+    <table>
+      <tr><th>Posição</th><th>Equipe</th><th>Pontos</th><th>Vitórias</th><th>Derrotas</th><th>Empates</th></tr>
+      <tr><td>1</td><td>CyberTigers FC</td><td>34</td><td>11</td><td>2</td><td>1</td></tr>
+      <tr><td>2</td><td>CodeWarriors</td><td>30</td><td>9</td><td>3</td><td>3</td></tr>
+      <tr><td>3</td><td>NeonStrikers</td><td>28</td><td>8</td><td>4</td><td>2</td></tr>
+      <tr><td>4</td><td>DataKickers</td><td>24</td><td>7</td><td>5</td><td>1</td></tr>
+      <tr><td>5</td><td>QuantumLegends</td><td>22</td><td>6</td><td>6</td><td>2</td></tr>
+      <tr><td>6</td><td>PixelRovers</td><td>18</td><td>5</td><td>7</td><td>1</td></tr>
+      <tr><td>7</td><td>ByteUnited</td><td>15</td><td>4</td><td>8</td><td>1</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="apostas">
+  <h2>Faça Sua Aposta Amigável</h2>
+  <p>Diga-nos quem você acha que vai vencer a próxima rodada!</p>
+  <form id="betForm">
+    <select id="team">
+      <option value="">Selecione a equipe</option>
+      <option>CyberTigers FC</option>
+      <option>CodeWarriors</option>
+      <option>NeonStrikers</option>
+      <option>DataKickers</option>
+      <option>QuantumLegends</option>
+      <option>PixelRovers</option>
+      <option>ByteUnited</option>
+    </select><br>
+    <textarea id="comment" placeholder="Por que você acha que essa equipe vai vencer?" rows="4"></textarea><br>
+    <button type="submit">Enviar Aposta</button>
+  </form>
+  <div id="commentsSection"></div>
+</section>
+
+<section id="estatisticas">
+  <h2>Estatísticas e Momentos Recentes</h2>
+  <p>Confira os melhores momentos e evolução das equipes nesta temporada.</p>
+  <img src="https://images.unsplash.com/photo-1605653750161-3e4c1b36e84b" alt="Jogo de futebol 1">
+  <img src="https://images.unsplash.com/photo-1593642532842-98d0fd5ebc1a" alt="Jogador 2">
+  <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377" alt="Campo de futebol 3">
+</section>
+
+<section id="contacto">
+  <h2>Contato</h2>
+  <p>Tem sugestões ou quer participar da Liga Futuro? Envie-nos uma mensagem!</p>
+  <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');">
+    <input type="text" placeholder="Seu nome" required><br>
+    <input type="email" placeholder="Seu e-mail" required><br>
+    <textarea placeholder="Sua mensagem" rows="4" required></textarea><br>
+    <button>Enviar</button>
+  </form>
+</section>
+
+<footer>
+  © 2025 Liga Futuro. Desenvolvido para diversão e espírito esportivo ⚽
+</footer>
+
+<script>
+document.getElementById('betForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const team = document.getElementById('team').value;
+  const comment = document.getElementById('comment').value;
+  if(team && comment){
+    const div = document.createElement('div');
+    div.className = 'comment';
+    div.innerHTML = `<strong>${team}</strong><br>${comment}`;
+    document.getElementById('commentsSection').prepend(div);
+    this.reset();
+  } else {
+    alert('Por favor, selecione uma equipe e escreva um comentário.');
+  }
+});
+</script>
+
+</body>
+</html>
